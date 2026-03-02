@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis XV Años - Invitación Mágica</title>
+    
+    <!-- Fuentes de Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome para Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* =========================================
+           VARIABLES Y CONFIGURACIÓN BASE
+           ========================================= */
+        :root {
+            --bg-color: #FFF0F5; /* Lavender Blush / Nude Rosa */
+            --text-main: #4A4A4A; /* Gris carbón suave */
+            --accent: #B76E79; /* Rose Gold */
+            --accent-light: #e8bdc3; /* Rose Gold claro para fondos */
+            --white: #FFFFFF;
+            
+            --font-name: 'Great Vibes', cursive;
+            --font-title: 'Playfair Display', serif;
+            --font-body: 'Montserrat', sans-serif;
+            
+            --shadow-soft: 0 10px 30px rgba(183, 110, 121, 0.15);
+            --shadow-hover: 0 15px 40px rgba(183, 110, 121, 0.25);
+            --radius-lg: 20px;
+            --radius-full: 999px;
+            
+            --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* =========================================
+           TIPOGRAFÍA Y UTILIDADES
+           ========================================= */
+        h1, h2, h3 {
+            font-family: var(--font-title);
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .text-accent {
+            color: var(--accent);
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+            text-align: center;
+            width: 100%;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 2px;
+            background-color: var(--accent);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 5rem 0;
+        }
+
+        /* Florituras decorativas SVG en CSS */
+        .divider-floral {
+            width: 100%;
+            height: 40px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M50 10 Q 45 0 40 10 T 30 10 T 20 10 T 10 10 T 0 10 L 0 11 L 10 11 T 20 11 T 30 11 T 40 11 T 50 11 Q 55 20 60 11 T 70 11 T 80 11 T 90 11 T 100 11 L 100 10 L 90 10 T 80 10 T 70 10 T 60 10 Z' fill='%23B76E79' opacity='0.5'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: center;
+            margin: 2rem 0;
+        }
+
+        /* =========================================
+           BOTONES Y ENLACES
+           ========================================= */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: var(--accent);
+            color: var(--white);
+            padding: 1rem 2rem;
+            border-radius: var(--radius-full);
+            text-decoration: none;
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            min-height: 48px; /* Touch target size */
+            min-width: 48px;
+            box-shadow: 0 4px 15px rgba(183, 110, 121, 0.4);
+        }
+
+        .btn:hover, .btn:focus {
+            background: #a35d67;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+        }
+
+        .btn-outline:hover {
+            background: var(--accent);
+            color: var(--white);
+        }
+
+        /* =========================================
+           1. HERO (PORTADA)
+           ========================================= */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(to bottom, rgba(255,240,245,0.7), rgba(255,240,245,1)), 
+                        url('https://images.unsplash.com/photo-1518049362265-d5b2a6467637?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat fixed;
+            overflow: hidden;
+            padding: 1rem;
+        }
+
+        /* Canvas para partículas mágicas */
+        #magic-dust {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            animation: fadeIn 2s ease-out forwards;
+        }
+
+        .hero-subtitle {
+            font-family: var(--font-body);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-size: 1rem;
+            color: var(--text-main);
+            margin-bottom: 1rem;
+        }
+
+        .hero-title {
+            font-family: var(--font-name);
+            font-size: clamp(4.5rem, 10vw, 8rem);
+            color: var(--accent);
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 10px rgba(255,255,255,0.8);
+            font-weight: 400;
+        }
+
+        .hero-date {
+            font-family: var(--font-title);
+            font-size: 1.5rem;
+            color: var(--text-main);
+            font-style: italic;
+        }
+
+        /* =========================================
+           2. PADRES Y PADRINOS
+           ========================================= */
+        .family-section {
+            text-align: center;
+            background-color: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 3rem 2rem;
+            box-shadow: var(--shadow-soft);
+            margin-top: -50px; /* Overlap effect */
+            position: relative;
+            z-index: 10;
+        }
+
+        .quote {
+            font-family: var(--font-title);
+            font-style: italic;
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .names-grid {
+            display: grid;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .names-role {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .names-person {
+            font-family: var(--font-title);
+            font-size: 1.3rem;
+        }
+
+        /* =========================================
+           2.5 GALERÍA DE FOTOS (NUEVO)
+           ========================================= */
+        .gallery-section {
+            padding-top: 3rem;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-soft);
+            height: 350px;
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.08);
+        }
+
+        /* =========================================
+           3. CEREMONIA Y RECEPCIÓN
+           ========================================= */
+        .locations-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--accent);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+        }
+
+        .card-title {
+            font-family: var(--font-title);
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-time {
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-address {
+            color: #666;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        /* =========================================
+           4. ITINERARIO (TIMELINE)
+           ========================================= */
+        .timeline {
+            position: relative;
+            max-width: 600px;
+            margin: 3rem auto 0;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 2px;
+            height: 100%;
+            background: var(--accent-light);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 3rem;
+        }
+
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -39px;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            background: var(--bg-color);
+            border: 3px solid var(--accent);
+            border-radius: 50%;
+            z-index: 2;
+            box-shadow: 0 0 0 4px var(--bg-color);
+        }
+
+        .timeline-content {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .timeline-time {
+            font-family: var(--font-title);
+            font-weight: 600;
+            color: var(--accent);
+            font-size: 1.2rem;
+            min-width: 80px;
+        }
+
+        .timeline-desc {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .timeline-desc strong {
+            font-size: 1.1rem;
+        }
+
+        .timeline-desc span {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* =========================================
+           5. DRESS CODE
+           ========================================= */
+        .dress-code {
+            text-align: center;
+        }
+
+        .dress-icons {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            font-size: 3rem;
+            color: var(--accent);
+            margin: 2rem 0;
+        }
+
+        .dress-note {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: var(--radius-lg);
+            border-left: 4px solid var(--accent);
+            display: inline-block;
+            box-shadow: var(--shadow-soft);
+            margin-top: 1.5rem;
+            max-width: 500px;
+        }
+
+        /* =========================================
+           6. REGALOS
+           ========================================= */
+        .gifts {
+            text-align: center;
+        }
+        
+        .gift-icon {
+            font-size: 4rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+        }
+
+        .gift-text {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* =========================================
+           7. RSVP
+           ========================================= */
+        .rsvp {
+            text-align: center;
+            padding-bottom: 5rem;
+        }
+
+        .rsvp-deadline {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+        }
+
+        .btn-pulse {
+            animation: pulse 2s infinite;
+            font-size: 1.2rem;
+            padding: 1.2rem 3rem;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(183, 110, 121, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(183, 110, 121, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(183, 110, 121, 0); }
+        }
+
+        /* =========================================
+           FORMULARIO RSVP (NUEVO)
+           ========================================= */
+        .rsvp-form-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 2.5rem 2rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-soft);
+            text-align: left;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+
+        .form-group input, .guest-input-wrapper input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus, .guest-input-wrapper input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(183, 110, 121, 0.2);
+        }
+
+        .guests-section {
+            margin-bottom: 2rem;
+            padding-top: 1rem;
+            border-top: 1px dashed #ddd;
+        }
+
+        .guests-label {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .guest-input-wrapper {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 1rem;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .btn-remove-guest {
+            background: #ff4d4d;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            width: 45px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-remove-guest:hover {
+            background: #cc0000;
+        }
+
+        .btn-small {
+            padding: 0.6rem 1.2rem;
+            font-size: 0.9rem;
+            width: 100%;
+            margin-bottom: 1rem;
+        }
+
+        .btn-submit {
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .form-success {
+            text-align: center;
+            color: var(--accent);
+            margin-top: 1.5rem;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .form-success i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* =========================================
+           REPRODUCTOR DE MÚSICA FLOTANTE
+           ========================================= */
+        .music-player {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 999;
+        }
+
+        .music-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--white);
+            color: var(--accent);
+            border: none;
+            box-shadow: var(--shadow-hover);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .music-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .music-btn.playing {
+            animation: rotateDisk 4s linear infinite;
+        }
+
+        @keyframes rotateDisk {
+            100% { transform: rotate(360deg); }
+        }
+
+        /* =========================================
+           ANIMACIONES SCROLL (INTERSECTION OBSERVER)
+           ========================================= */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-1 { transition-delay: 0.2s; }
+        .delay-2 { transition-delay: 0.4s; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* =========================================
+           MEDIA QUERIES (DESKTOP / TABLET)
+           ========================================= */
+        @media (min-width: 768px) {
+            .locations-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .names-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .timeline {
+                padding-left: 0;
+            }
+
+            .timeline::before {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+
+            .timeline-item {
+                display: flex;
+                justify-content: flex-end;
+                padding-right: 50%;
+                width: 100%;
+            }
+
+            .timeline-item:nth-child(even) {
+                justify-content: flex-start;
+                padding-right: 0;
+                padding-left: 50%;
+            }
+
+            .timeline-content {
+                width: 85%;
+            }
+
+            .timeline-item:nth-child(odd) .timeline-content {
+                margin-right: 30px;
+                flex-direction: row-reverse;
+                text-align: right;
+            }
+
+            .timeline-item:nth-child(even) .timeline-content {
+                margin-left: 30px;
+            }
+
+            .timeline-dot {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- REPRODUCTOR MÚSICA FLOTANTE -->
+    <div class="music-player">
+        <!-- Audio libre de derechos para ejemplo -->
+        <audio id="bgMusic" loop>
+            <source src="" type="audio/mpeg">
+        </audio>
+        <button id="musicToggle" class="music-btn" aria-label="Reproducir música">
+            <i class="fas fa-music"></i>
+        </button>
+    </div>
+
+    <!-- 1. HERO (PORTADA) -->
+    <header class="hero">
+        <canvas id="magic-dust"></canvas>
+        <div class="hero-content">
+            <p class="hero-subtitle">Mis XV Años</p>
+            <h1 class="hero-title">Valentina</h1>
+            <p class="hero-date">Sábado, 24 de Octubre 2026</p>
+        </div>
+    </header>
+
+    <!-- 2. PADRES Y PADRINOS -->
+    <section class="container reveal">
+        <div class="family-section">
+            <p class="quote">
+                "Hay momentos en la vida que son especiales por sí solos, pero compartirlos con las personas que amas los hace inolvidables. Doy gracias a Dios y a mi familia por este día."
+            </p>
+            
+            <div class="names-grid">
+                <div>
+                    <p class="names-role">Con la bendición de mis padres</p>
+                    <p class="names-person">Alejandro Mendoza</p>
+                    <p class="names-person">Carmen Rivera</p>
+                </div>
+                <div>
+                    <p class="names-role">Y mis padrinos de velación</p>
+                    <p class="names-person">Roberto Sánchez</p>
+                    <p class="names-person">Laura Castillo</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2.5 GALERÍA DE FOTOS (NUEVO) -->
+    <section class="container gallery-section reveal">
+        <h2 class="section-title">Mi Sesión de Fotos</h2>
+        <div class="divider-floral"></div>
+        
+        <div class="gallery-grid">
+            <!-- Reemplaza los enlaces 'src' por tus fotos generadas con IA -->
+            <div class="gallery-item reveal">
+                <img src="https://images.unsplash.com/photo-1550928431-ee0ec6db30d3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Foto XV 1" class="gallery-img">
+            </div>
+            <div class="gallery-item reveal delay-1">
+                <img src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Foto XV 2" class="gallery-img">
+            </div>
+            <div class="gallery-item reveal delay-2">
+                <img src="https://images.unsplash.com/photo-1550928431-ee0ec6db30d3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Foto XV 3" class="gallery-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. CEREMONIA Y RECEPCIÓN -->
+    <section class="container reveal">
+        <h2 class="section-title">Ceremonia & Recepción</h2>
+        <div class="divider-floral"></div>
+        
+        <div class="locations-grid">
+            <!-- Misa -->
+            <div class="card reveal delay-1">
+                <i class="fas fa-church card-icon"></i>
+                <h3 class="card-title">Misa de Acción de Gracias</h3>
+                <p class="card-time">16:00 Hrs</p>
+                <p class="card-address">
+                    <strong>Parroquia de San Miguel Arcángel</strong><br>
+                    Av. Principal #123, Centro Histórico
+                </p>
+                <a href="https://maps.google.com/?q=Parroquia+de+San+Miguel" target="_blank" class="btn btn-outline">
+                    <i class="fas fa-map-marker-alt"></i> Ver ubicación
+                </a>
+            </div>
+
+            <!-- Fiesta -->
+            <div class="card reveal delay-2">
+                <i class="fas fa-glass-cheers card-icon"></i>
+                <h3 class="card-title">Recepción</h3>
+                <p class="card-time">18:30 Hrs</p>
+                <p class="card-address">
+                    <strong>Hacienda Los Rosales</strong><br>
+                    Camino Real #456, Zona Sur
+                </p>
+                <a href="https://maps.google.com/?q=Hacienda+Los+Rosales" target="_blank" class="btn btn-outline">
+                    <i class="fas fa-map-marker-alt"></i> Ver ubicación
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. ITINERARIO -->
+    <section class="container reveal">
+        <h2 class="section-title">Nuestro Itinerario</h2>
+        <div class="divider-floral"></div>
+
+        <div class="timeline">
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-time">18:30</div>
+                    <div class="timeline-desc">
+                        <strong>Recepción de Invitados</strong>
+                        <span>Cóctel de bienvenida</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-time">19:30</div>
+                    <div class="timeline-desc">
+                        <strong>Entrada de la Quinceañera</strong>
+                        <span>Momento mágico</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-time">20:00</div>
+                    <div class="timeline-desc">
+                        <strong>Vals Familiar</strong>
+                        <span>Brindis y palabras emotivas</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-time">20:30</div>
+                    <div class="timeline-desc">
+                        <strong>Cena</strong>
+                        <span>Buen provecho</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-time">22:00</div>
+                    <div class="timeline-desc">
+                        <strong>¡Apertura de Pista!</strong>
+                        <span>Que comience la fiesta</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. DRESS CODE -->
+    <section class="container dress-code reveal">
+        <h2 class="section-title">Código de Vestimenta</h2>
+        <div class="dress-icons">
+            <i class="fas fa-user-tie"></i>
+            <i class="fas fa-female"></i>
+        </div>
+        <p><strong>Formal / Elegante</strong></p>
+        
+        <div class="dress-note reveal delay-1">
+            <p><em>* Por favor, reserva el color <strong>Rose Gold y Rosa</strong> exclusivamente para la Quinceañera. ¡Gracias por entender! *</em></p>
+        </div>
+    </section>
+
+    <!-- 6. REGALOS -->
+    <section class="container gifts reveal">
+        <i class="fas fa-envelope-open-text gift-icon"></i>
+        <h2 class="section-title">Lluvia de Sobres</h2>
+        <p class="gift-text">
+            El mejor regalo es tu presencia en este día tan especial para mí. Sin embargo, si deseas tener un detalle conmigo, habrá un buzón decorado en la recepción para lluvia de sobres. ¡Muchas gracias!
+        </p>
+    </section>
+
+    <!-- 7. RSVP -->
+    <section class="container rsvp reveal">
+        <h2 class="section-title">Confirmación de Asistencia</h2>
+        <div class="divider-floral"></div>
+        <p class="rsvp-deadline">Por favor confirma tu asistencia antes del <strong>10 de Octubre</strong>.</p>
+        
+        <div class="rsvp-form-container reveal delay-1">
+            <form id="rsvpForm" class="rsvp-form">
+                <div class="form-group">
+                    <label for="familyName">Nombre de la Familia o Invitado Principal *</label>
+                    <input type="text" id="familyName" required placeholder="Ej. Familia Pérez o Juan Pérez">
+                </div>
+                
+                <div class="guests-section">
+                    <p class="guests-label">Acompañantes (Máximo 4 personas en total)</p>
+                    <div id="guestList" class="guest-list">
+                        <!-- Inputs dinámicos aparecerán aquí -->
+                    </div>
+                    <button type="button" id="addGuestBtn" class="btn btn-outline btn-small">
+                        <i class="fas fa-user-plus"></i> Añadir acompañante (<span id="slotsLeft">3</span> disponibles)
+                    </button>
+                </div>
+
+                <button type="submit" class="btn btn-pulse btn-submit">
+                    <i class="fas fa-check-circle"></i> Enviar Confirmación
+                </button>
+
+                <!-- Mensaje de éxito oculto por defecto -->
+                <div id="formSuccess" class="form-success" style="display: none;">
+                    <i class="fas fa-heart"></i>
+                    <p>¡Gracias por confirmar! Hemos registrado tu asistencia y la de tu familia. ¡Nos vemos en la fiesta!</p>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- JAVASCRIPT: Animaciones, Música y Partículas -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. INTERSECTION OBSERVER PARA ANIMACIONES DE SCROLL (REVEAL)
+            const revealElements = document.querySelectorAll('.reveal');
+            
+            const revealOptions = {
+                threshold: 0.15, // Se activa cuando el 15% del elemento es visible
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target); // Solo animar una vez
+                    }
+                });
+            }, revealOptions);
+
+            revealElements.forEach(el => {
+                revealObserver.observe(el);
+            });
+
+            // 2. REPRODUCTOR DE MÚSICA
+            const musicToggleBtn = document.getElementById('musicToggle');
+            const bgMusic = document.getElementById('bgMusic');
+            const musicIcon = musicToggleBtn.querySelector('i');
+            let isPlaying = false;
+
+            // Bajar el volumen para que sea ambiental
+            bgMusic.volume = 0.4;
+
+            musicToggleBtn.addEventListener('click', () => {
+                if (isPlaying) {
+                    bgMusic.pause();
+                    musicIcon.classList.remove('fa-pause');
+                    musicIcon.classList.add('fa-music');
+                    musicToggleBtn.classList.remove('playing');
+                } else {
+                    bgMusic.play().catch(error => {
+                        console.log("Auto-play bloqueado por el navegador", error);
+                    });
+                    musicIcon.classList.remove('fa-music');
+                    musicIcon.classList.add('fa-pause');
+                    musicToggleBtn.classList.add('playing');
+                }
+                isPlaying = !isPlaying;
+            });
+
+            // 3. SISTEMA DE PARTÍCULAS (POLVO MÁGICO) EN HERO
+            const canvas = document.getElementById('magic-dust');
+            const ctx = canvas.getContext('2d');
+            let particlesArray;
+
+            // Ajustar canvas a pantalla
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            // Clase Partícula
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.size = Math.random() * 3 + 0.5; // Tamaño entre 0.5 y 3.5
+                    this.speedX = Math.random() * 1 - 0.5; // Velocidad X
+                    this.speedY = Math.random() * -1 - 0.5; // Flotar hacia arriba
+                    this.color = Math.random() > 0.5 ? '#FFFFFF' : '#B76E79'; // Blanco o Rose Gold
+                    this.opacity = Math.random() * 0.5 + 0.3; // Opacidad base
+                }
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    
+                    // Si sale por arriba, reaparece abajo
+                    if (this.y < 0) {
+                        this.y = canvas.height;
+                        this.x = Math.random() * canvas.width;
+                    }
+                }
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    
+                    // Efecto de brillo sutil (Glow)
+                    ctx.shadowBlur = 10;
+                    ctx.shadowColor = this.color;
+                    
+                    ctx.fillStyle = `rgba(${this.color === '#FFFFFF' ? '255,255,255' : '183,110,121'}, ${this.opacity})`;
+                    ctx.fill();
+                    
+                    // Resetear sombra para no afectar el rendimiento global severamente
+                    ctx.shadowBlur = 0;
+                }
+            }
+
+            // Inicializar array
+            function initParticles() {
+                particlesArray = [];
+                // Cantidad de partículas adaptativa (menos en móvil para rendimiento)
+                const numberOfParticles = window.innerWidth < 768 ? 40 : 100;
+                for (let i = 0; i < numberOfParticles; i++) {
+                    particlesArray.push(new Particle());
+                }
+            }
+
+            // Bucle de animación
+            function animateParticles() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let i = 0; i < particlesArray.length; i++) {
+                    particlesArray[i].update();
+                    particlesArray[i].draw();
+                }
+                requestAnimationFrame(animateParticles);
+            }
+
+            // Iniciar magia
+            initParticles();
+            animateParticles();
+
+            // 4. LÓGICA DEL FORMULARIO RSVP (MÁXIMO 4 PERSONAS)
+            const addGuestBtn = document.getElementById('addGuestBtn');
+            const guestList = document.getElementById('guestList');
+            const slotsLeftSpan = document.getElementById('slotsLeft');
+            const rsvpForm = document.getElementById('rsvpForm');
+            const formSuccess = document.getElementById('formSuccess');
+            
+            let maxCompanions = 3; // Familia (1) + 3 Acompañantes = 4 personas máximo
+            let currentCompanions = 0;
+
+            addGuestBtn.addEventListener('click', () => {
+                if (currentCompanions < maxCompanions) {
+                    currentCompanions++;
+                    
+                    const wrapper = document.createElement('div');
+                    wrapper.className = 'guest-input-wrapper';
+                    
+                    const input = document.createElement('input');
+                    input.type = 'text';
+                    input.placeholder = `Nombre del acompañante ${currentCompanions}`;
+                    input.required = true;
+                    
+                    const removeBtn = document.createElement('button');
+                    removeBtn.type = 'button';
+                    removeBtn.className = 'btn-remove-guest';
+                    removeBtn.innerHTML = '<i class="fas fa-times"></i>';
+                    removeBtn.title = 'Eliminar acompañante';
+                    
+                    removeBtn.addEventListener('click', () => {
+                        wrapper.remove();
+                        currentCompanions--;
+                        updateSlots();
+                    });
+                    
+                    wrapper.appendChild(input);
+                    wrapper.appendChild(removeBtn);
+                    guestList.appendChild(wrapper);
+                    
+                    updateSlots();
+                }
+            });
+
+            function updateSlots() {
+                const slotsLeft = maxCompanions - currentCompanions;
+                slotsLeftSpan.textContent = slotsLeft;
+                
+                // Ocultar botón si se alcanza el límite
+                if (slotsLeft === 0) {
+                    addGuestBtn.style.display = 'none';
+                } else {
+                    addGuestBtn.style.display = 'inline-flex';
+                }
+            }
+
+            // Manejo del envío del formulario
+            rsvpForm.addEventListener('submit', (e) => {
+                e.preventDefault(); // Evita que la página recargue
+                
+                // NOTA: Aquí puedes conectar el formulario a un servicio como Formspree, 
+                // EmailJS o Google Apps Script para recibir los datos en tu correo o Excel.
+                
+                // Simulación visual de envío exitoso:
+                Array.from(rsvpForm.children).forEach(child => {
+                    if(child.id !== 'formSuccess') {
+                        child.style.display = 'none';
+                    }
+                });
+                
+                formSuccess.style.display = 'block';
+            });
+
+        });
+    </script>
+</body>
+</html>
